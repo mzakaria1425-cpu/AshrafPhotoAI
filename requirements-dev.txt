@@ -1,0 +1,3 @@
+-r requirements.txt
+scikit-image>=0.22     # only for the automatic test suite (tests/run_tests.py)
+pyinstaller>=6.3       # only for building AshrafPhotoAI.exe

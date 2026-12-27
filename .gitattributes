@@ -1,0 +1,6 @@
+*.bat -text
+*.iss -text
+*.onnx binary
+*.pb binary
+*.NEF binary
+*.ico binary
