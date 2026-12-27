@@ -14,8 +14,7 @@ if not exist .venv (
 call .venv\Scripts\activate.bat || goto :error
 
 echo [2/4] Installing libraries (needs internet only this once) ...
-python -m pip install --upgrade pip
-pip install -r requirements.txt pyinstaller || goto :error
+python -m pip install --timeout 120 --retries 10 --disable-pip-version-check -r requirements.txt pyinstaller || python -m pip install --timeout 120 --retries 10 --disable-pip-version-check -r requirements.txt pyinstaller || goto :error
 
 echo [3/4] Quick self-check ...
 python -c "import cv2, rawpy, PySide6, numpy, PIL; print('OpenCV', cv2.__version__); assert cv2.__version__.startswith('4'), 'OpenCV 4.x required'" || goto :error

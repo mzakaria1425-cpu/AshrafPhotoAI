@@ -9,8 +9,13 @@ if (-not (Test-Path ".venv\Scripts\python.exe")) {
     python -m venv .venv
 }
 $py = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
-& $py -m pip install --upgrade pip
-& $py -m pip install -r requirements.txt
+Write-Host "Installing libraries (about 200 MB). Slow internet is OK: it retries automatically." -ForegroundColor Yellow
+for ($try = 1; $try -le 5; $try++) {
+    Write-Host "Attempt $try of 5 ..."
+    & $py -m pip install --timeout 120 --retries 10 --disable-pip-version-check -r requirements.txt
+    if ($LASTEXITCODE -eq 0) { break }
+    if ($try -lt 5) { Write-Host "Connection problem - retrying in 10 seconds ..." -ForegroundColor Yellow; Start-Sleep -Seconds 10 }
+}
 if ($LASTEXITCODE -ne 0) { Write-Host "Library installation failed - check the internet connection and try again." -ForegroundColor Red; Read-Host "Press Enter"; exit 1 }
 & $py main.py --selftest
 if ($LASTEXITCODE -ne 0) { Write-Host "Self-test failed (see messages above)." -ForegroundColor Red; Read-Host "Press Enter"; exit 1 }

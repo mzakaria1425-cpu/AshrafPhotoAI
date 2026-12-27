@@ -18,10 +18,19 @@ if errorlevel 1 goto :no_python
 
 REM 2) libraries - only marked done after a COMPLETE install
 if exist ".venv\install_ok.txt" goto :launch
-echo [2/3] Installing libraries (first time only, needs internet, 3-10 minutes) ...
-"%PY%" -m pip install --upgrade pip > install_log.txt 2>&1
-"%PY%" -m pip install -r requirements.txt >> install_log.txt 2>&1
-if errorlevel 1 goto :install_failed
+echo [2/3] Installing libraries (first time only, about 200 MB, needs internet) ...
+echo       Slow internet is OK: downloads resume and retry automatically.
+set /a TRY=0
+:pip_retry
+set /a TRY+=1
+echo       Attempt %TRY% of 5 ...
+"%PY%" -m pip install --timeout 120 --retries 10 --disable-pip-version-check -r requirements.txt >> install_log.txt 2>&1
+if not errorlevel 1 goto :pip_ok
+if %TRY% GEQ 5 goto :install_failed
+echo       Connection problem - retrying in 10 seconds ...
+timeout /t 10 /nobreak >nul
+goto :pip_retry
+:pip_ok
 "%PY%" main.py --selftest >> install_log.txt 2>&1
 if errorlevel 1 goto :install_failed
 echo ok> ".venv\install_ok.txt"

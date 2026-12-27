@@ -1,6 +1,6 @@
 # Ashraf Photo AI - runtime dependencies (Windows 11, 64-bit Python 3.10 - 3.13)
 # All processing runs offline on the CPU. No paid APIs, no internet needed after installation.
-PySide6>=6.6
+PySide6-Essentials>=6.6        # Qt Core/Gui/Widgets only (40 MB smaller than the full PySide6)
 numpy>=1.26
 opencv-contrib-python-headless>=4.9,<5   # 4.x is required: OpenCV 5 cannot load the FSRCNN super-resolution models
 Pillow>=10.0

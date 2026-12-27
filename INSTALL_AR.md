@@ -48,7 +48,7 @@ python main.py
 | المشكلة | الحل |
 |---|---|
 | رسالة `cmd.exe - Application Error (0xc0000142)` | خلل في ويندوز يمنع نافذة الأوامر من البدء (غالباً بسبب برامج مفتوحة كثيرة أو برنامج حماية). أعد تشغيل الكمبيوتر وجرّب مرة أخرى، أو استخدم `install_windows.ps1` (زر أيمن ← Run with PowerShell). |
-| التثبيت توقف في المنتصف | شغّل `run_windows.bat` مرة أخرى؛ فهو يكمل التثبيت تلقائياً. التفاصيل في `install_log.txt`. |
+| التثبيت توقف في المنتصف أو `Read timed out` | الإنترنت بطيء أو انقطع. شغّل الملف مرة أخرى: يعيد المحاولة 5 مرات تلقائياً ويكمل من حيث توقف. التفاصيل في `install_log.txt`. |
 | `'python' is not recognized` | أعد تثبيت Python مع اختيار "Add python.exe to PATH". |
 | رسالة "OpenCV 4.x required" | نفّذ: `pip install "opencv-contrib-python-headless>=4.9,<5"` – الإصدار 5 لا يقرأ نماذج التكبير. |
 | التكبير الذكي "غير متاح" | تأكد من وجود ملفات `FSRCNN_x2.pb` و `FSRCNN_x4.pb` في مجلد `models`. |
