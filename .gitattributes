@@ -4,3 +4,4 @@
 *.pb binary
 *.NEF binary
 *.ico binary
+*.ps1 -text

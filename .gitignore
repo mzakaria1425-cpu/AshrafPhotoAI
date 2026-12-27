@@ -7,3 +7,4 @@ tests/generated/
 tests/generated_big/
 tests/report/
 *.zip
+install_log.txt

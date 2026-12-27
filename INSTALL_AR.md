@@ -11,7 +11,7 @@
    `https://www.python.org/downloads/windows/`
    - أثناء التثبيت **ضع علامة ✓ على "Add python.exe to PATH"**، ثم Install Now.
 2. فُك ضغط ملف `AshrafPhotoAI.zip` في مجلد، مثل: `C:\AshrafPhotoAI`
-3. اضغط مرتين على **`run_windows.bat`**
+3. اضغط مرتين على **`run_windows.bat`** (أو زر أيمن على **`install_windows.ps1`** ← **Run with PowerShell**، وهو ينشئ أيضاً اختصاراً على سطح المكتب)
    - في أول مرة فقط سيقوم بتنزيل المكتبات (يحتاج إنترنت مرة واحدة، حوالي 300 ميجابايت، 3–10 دقائق).
    - بعد ذلك يفتح البرنامج مباشرة في كل مرة، ويعمل بدون إنترنت.
 
@@ -47,6 +47,8 @@ python main.py
 
 | المشكلة | الحل |
 |---|---|
+| رسالة `cmd.exe - Application Error (0xc0000142)` | خلل في ويندوز يمنع نافذة الأوامر من البدء (غالباً بسبب برامج مفتوحة كثيرة أو برنامج حماية). أعد تشغيل الكمبيوتر وجرّب مرة أخرى، أو استخدم `install_windows.ps1` (زر أيمن ← Run with PowerShell). |
+| التثبيت توقف في المنتصف | شغّل `run_windows.bat` مرة أخرى؛ فهو يكمل التثبيت تلقائياً. التفاصيل في `install_log.txt`. |
 | `'python' is not recognized` | أعد تثبيت Python مع اختيار "Add python.exe to PATH". |
 | رسالة "OpenCV 4.x required" | نفّذ: `pip install "opencv-contrib-python-headless>=4.9,<5"` – الإصدار 5 لا يقرأ نماذج التكبير. |
 | التكبير الذكي "غير متاح" | تأكد من وجود ملفات `FSRCNN_x2.pb` و `FSRCNN_x4.pb` في مجلد `models`. |
